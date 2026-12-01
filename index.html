@@ -74,6 +74,13 @@
   .hero .hs-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;}
   .hero .hs-slide.on{opacity:1;}
   .hero figcaption{font-size:13px;color:#9a9a9a;padding-top:10px;}
+  /* 579 video banner (below hero) */
+  .video-banner{background:var(--ink);color:#fff;padding:72px 0;}
+  .video-banner h2{font-size:38px;max-width:22em;margin-bottom:14px;}
+  .video-banner .video-sub{font-size:19px;color:#d9d9d9;max-width:44em;margin-bottom:32px;}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-cap{margin-top:14px;font-size:14.5px;color:#9a9a9a;}
 
   /* offers */
   .offers{background:var(--paper);}
@@ -229,6 +236,8 @@
     .hero h1{font-size:33px;}
     .hero figure img{height:320px;}
     .hero .hs-track{height:320px;}
+    .video-banner{padding:48px 0;}
+    .video-banner h2{font-size:28px;}
     .offer-grid,.inc-grid,.steps,.proj-grid,.res-grid{grid-template-columns:1fr;}
     .pricing{grid-template-columns:1fr;}
     .contact-grid{grid-template-columns:1fr;padding:26px;}
@@ -301,6 +310,19 @@
       </div>
       <figcaption>Exterior elevations from recent Corestone builds.</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- 579 VIDEO BANNER -->
+<section class="video-banner" id="579-video">
+  <div class="wrap">
+    <p class="eyebrow on-dark">579 Shore Rd · Sullivan County</p>
+    <h2>&ldquo;I didn't believe we would ever be sitting in this house&rdquo;</h2>
+    <p class="video-sub">Carli and Zach share how we helped them do what everyone else said was impossible.</p>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/Ttz2ye6RWV8" title="579 Shore Rd: Carli and Zach's story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <p class="video-cap">&mdash; Carli Brinkman, homeowner at 579 Shore Rd</p>
   </div>
 </section>
 

@@ -29,6 +29,7 @@
   .eyebrow{color:#007A7A;font-weight:700;letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-bottom:10px;}
   .gal-head h1{font-size:40px;line-height:1.15;margin-bottom:12px;}
   .gal-head p.lede{font-size:18px;color:#444;max-width:640px;}
+  .gal-head p.gal-note{font-size:16px;font-weight:700;color:#007A7A;margin-top:10px;}
   .gal-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
   .gal-nav a{display:inline-block;padding:9px 18px;border:2px solid #00C4C4;border-radius:999px;color:#007A7A;text-decoration:none;font-weight:700;font-size:14px;}
   .gal-nav a:hover{background:#00C4C4;color:#0a1420;}
@@ -85,7 +86,8 @@
   <div class="wrap">
     <p class="eyebrow">Project portfolio</p>
     <h1>Every Corestone project,<br>in full detail.</h1>
-    <p class="lede">Eight builds, every room, full resolution. This is the standard every Corestone project is held to.</p>
+    <p class="lede">Every project, every room, full resolution. These are the construction projects, and not all of them are updated here.</p>
+    <p class="gal-note">Scroll the whole page to see all of our projects.</p>
     <nav class="gal-nav">
       <a href="#p-579">579 Shore Rd</a>
       <a href="#p-736">736 Harris Rd</a>
@@ -762,7 +764,11 @@
       thumbs.forEach(function(t,k){t.classList.toggle('on',k===cur);});
       pills.forEach(function(p){p.classList.toggle('on',p.dataset.cat===s.cat);});
       var at=thumbs[cur];
-      if(at&&at.scrollIntoView){at.scrollIntoView({block:'nearest',inline:'nearest'});}
+      if(at){
+        var strip=at.parentElement;
+        var sr=strip.getBoundingClientRect(), tr=at.getBoundingClientRect();
+        if(tr.left<sr.left||tr.right>sr.right){strip.scrollLeft+=(tr.left-sr.left)-8;}
+      }
     }
     car._galShow=show;car._galCur=0;
     car.querySelector('.gal-prev').addEventListener('click',function(){activeCar=car;show(cur-1);});

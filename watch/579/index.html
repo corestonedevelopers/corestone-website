@@ -58,13 +58,17 @@
     <h1>Opening the video in the <em>YouTube app</em></h1>
     <p class="lede">Carli and Zach share how we helped them do what everyone else said was impossible.</p>
     <a class="btn" href="https://www.youtube.com/watch?v=Ttz2ye6RWV8">Watch on YouTube</a>
-    <p class="note">If the app does not open, tap the button above. Or <a href="https://corestonedevelopers.com/579/">watch it on our site</a>.</p>
+    <p class="note">If the app does not open, you will be taken to the video on our site.</p>
   </div>
 </main>
 <script>
   (function(){
     var VIDEO_ID = 'Ttz2ye6RWV8';
     var WEB_URL = 'https://www.youtube.com/watch?v=' + VIDEO_ID;
+    // Fallback destination: a copy of the /579 landing page at its own URL,
+    // so Story fallback traffic stays separate from Moshe's WhatsApp traffic
+    // in GA4. Tagged with the fallback campaign.
+    var FALLBACK_URL = 'https://corestonedevelopers.com/579-story/?utm_source=instagram&utm_medium=social&utm_campaign=story_579_fallback';
     var ua = navigator.userAgent || '';
     var isIOS = /iPhone|iPad|iPod/i.test(ua);
     var isAndroid = /Android/i.test(ua);
@@ -81,7 +85,7 @@
     }
 
     function goWeb(){
-      window.location.href = WEB_URL;
+      window.location.href = FALLBACK_URL;
     }
 
     // If the app opens, the browser is backgrounded; cancel the web fallback
@@ -91,7 +95,8 @@
     });
 
     // Let the GA4 pageview send first, then try the app, then fall back
-    // to the web video after about 1.5 seconds for anyone without the app.
+    // to the /579 landing-page copy after about 1.5 seconds for anyone
+    // without the app.
     window.addEventListener('load', function(){
       setTimeout(function(){
         openApp();

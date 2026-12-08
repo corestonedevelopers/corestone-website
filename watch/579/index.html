@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) - GA4: G-CRSFFRXWJ0 + G-10Y59ECPDC (same as corestonedevelopers.com) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRSFFRXWJ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // GA4 fires only on the live site. Preview copies on github.io stay silent so preview visits never pollute the numbers.
+  if (location.hostname === 'corestonedevelopers.com') {
+    gtag('config', 'G-CRSFFRXWJ0');
+    gtag('config', 'G-10Y59ECPDC');
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Watch the 579 Shore story | Corestone Developers</title>
+<meta name="description" content="Opening the 579 Shore Drive video in the YouTube app.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1a; --ink2:#242424; --teal:#00c4c4; --teal-deep:#007a7a;
+    --paper:#fafafa; --mist:#f0f0f0; --line:#d9d9d9; --muted:#6e6e6e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Cormorant Garamond',Georgia,serif;color:#fff;background:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;}
+  a{color:var(--teal-deep);}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+  header.site{background:var(--ink);border-bottom:1px solid #333;padding:18px 0;}
+  header.site .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-family:'Cinzel',serif;font-weight:700;font-size:20px;letter-spacing:2px;color:#fff;text-decoration:none;}
+  .logo span{color:var(--teal);}
+  main{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:72px 24px;}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:12px;font-family:'Cinzel',serif;}
+  h1{font-family:'Cinzel',serif;font-size:34px;line-height:1.25;font-weight:600;margin-bottom:14px;}
+  h1 em{color:var(--teal);font-style:normal;}
+  p.lede{font-size:20px;color:#cfcfcf;max-width:520px;margin:0 auto 32px;}
+  .btn{display:inline-block;background:var(--teal);color:#0d2222;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:4px;border:1px solid var(--teal);text-align:center;}
+  .note{margin-top:20px;font-size:16px;color:#9a9a9a;}
+  .note a{color:#cfcfcf;}
+  @media (max-width:700px){
+    h1{font-size:27px;}
+    p.lede{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="https://corestonedevelopers.com/">CORE<span>STONE</span></a>
+  </div>
+</header>
+<main>
+  <div>
+    <div class="eyebrow">579 Shore Drive</div>
+    <h1>Opening the video in the <em>YouTube app</em></h1>
+    <p class="lede">Carli and Zach share how we helped them do what everyone else said was impossible.</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=Ttz2ye6RWV8">Watch on YouTube</a>
+    <p class="note">If the app does not open, tap the button above. Or <a href="https://corestonedevelopers.com/579/">watch it on our site</a>.</p>
+  </div>
+</main>
+<script>
+  (function(){
+    var VIDEO_ID = 'Ttz2ye6RWV8';
+    var WEB_URL = 'https://www.youtube.com/watch?v=' + VIDEO_ID;
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var fallbackTimer = null;
+
+    function openApp(){
+      if (isIOS) {
+        window.location.href = 'youtube://watch?v=' + VIDEO_ID;
+      } else if (isAndroid) {
+        window.location.href = 'intent://www.youtube.com/watch?v=' + VIDEO_ID +
+          '#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=' +
+          encodeURIComponent(WEB_URL) + ';end';
+      }
+    }
+
+    function goWeb(){
+      window.location.href = WEB_URL;
+    }
+
+    // If the app opens, the browser is backgrounded; cancel the web fallback
+    // so the user is not bounced to the web video when they come back.
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden && fallbackTimer) { clearTimeout(fallbackTimer); }
+    });
+
+    // Let the GA4 pageview send first, then try the app, then fall back
+    // to the web video after about 1.5 seconds for anyone without the app.
+    window.addEventListener('load', function(){
+      setTimeout(function(){
+        openApp();
+        fallbackTimer = setTimeout(goWeb, 1500);
+      }, 400);
+    });
+  })();
+</script>
+</body>
+</html>

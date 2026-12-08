@@ -392,5 +392,63 @@
 
 </div>
 
+
+<style>
+.cf-bar{display:none}
+.cf-backdrop{display:none}
+.cf-chooser{display:none}
+@media (max-width:600px){
+  body{padding-bottom:76px}
+  .cf-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -2px 14px rgba(0,0,0,.14);height:64px;align-items:stretch}
+  .cf-bar .cf-side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#1a1a1a;text-decoration:none;font-family:Cinzel,serif;font-size:12px;font-weight:700}
+  .cf-bar .cf-side svg{width:22px;height:22px;color:#007a7a}
+  .cf-bar .cf-call{flex:0 0 96px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:none;border:0;padding:0;cursor:pointer;font-family:Cinzel,serif}
+  .cf-bar .cf-ring{width:60px;height:60px;border-radius:50%;background:#00c4c4;border:3px solid #fff;display:flex;align-items:center;justify-content:center;margin-top:-32px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+  .cf-bar .cf-ring svg{width:26px;height:26px;color:#1a1a1a}
+  .cf-bar .cf-call .cf-label{font-size:12px;font-weight:700;color:#1a1a1a;margin-top:2px}
+  .cf-backdrop.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+  .cf-chooser.open{display:block;position:fixed;left:16px;right:16px;bottom:84px;z-index:61;max-width:360px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:20px 20px 12px}
+  .cf-chooser h3{font-family:Cinzel,serif;font-size:17px;font-weight:700;color:#1a1a1a;text-align:center;margin:0 0 14px}
+  .cf-chooser .cf-opt{display:flex;align-items:center;gap:14px;padding:14px 4px;text-decoration:none;border-top:1px solid #e5e5e5}
+  .cf-chooser .cf-opt .cf-ic{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .cf-chooser .cf-opt .cf-ic svg{width:22px;height:22px}
+  .cf-chooser .cf-opt b{display:block;font-family:Cinzel,serif;font-size:15px;font-weight:700;color:#1a1a1a}
+  .cf-chooser .cf-opt span{display:block;font-family:'Cormorant Garamond',serif;font-size:16px;color:#666}
+  .cf-chooser .cf-opt .cf-chev{margin-left:auto;color:#999;display:flex}
+  .cf-chooser .cf-opt .cf-chev svg{width:20px;height:20px}
+}
+</style>
+<div class="cf-backdrop" id="cfBackdrop"></div>
+<div class="cf-chooser" id="cfChooser" role="dialog" aria-label="How would you like to reach us?">
+  <h3>How would you like to reach us?</h3>
+  <a class="cf-opt" href="tel:+18457470244">
+    <span class="cf-ic"><svg viewBox="0 0 24 24" fill="#007a7a"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+    <span><b>Phone call</b><span>845-747-0244</span></span>
+    <span class="cf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+  </a>
+  <a class="cf-opt" href="https://wa.me/9294201008">
+    <span class="cf-ic" style="background:#25D366"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+    <span><b>WhatsApp</b><span>929-420-1008</span></span>
+    <span class="cf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+  </a>
+</div>
+<nav class="cf-bar" aria-label="Quick actions">
+  <a class="cf-side" href="/lead-magnets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>Free Tools</a>
+  <button class="cf-call" id="cfCall" aria-expanded="false" aria-controls="cfChooser"><span class="cf-ring"><svg viewBox="0 0 24 24" fill="#1a1a1a"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="cf-label">Call</span></button>
+  <a class="cf-side" href="/projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Our Projects</a>
+</nav>
+<script>
+(function(){
+  var callBtn=document.getElementById('cfCall');
+  var chooser=document.getElementById('cfChooser');
+  var backdrop=document.getElementById('cfBackdrop');
+  function open(){chooser.classList.add('open');backdrop.classList.add('open');callBtn.setAttribute('aria-expanded','true');}
+  function close(){chooser.classList.remove('open');backdrop.classList.remove('open');callBtn.setAttribute('aria-expanded','false');}
+  callBtn.addEventListener('click',function(){chooser.classList.contains('open')?close():open();});
+  backdrop.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+
 </body>
 </html>

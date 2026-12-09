@@ -147,6 +147,30 @@ if (location.hostname === 'corestonedevelopers.com') {
   </div>
 </div>
 <script>
+/* Lead-source capture: stores the first tagged landing (UTMs, referrer, landing page)
+   in sessionStorage so the gate can send it with the submission. Invisible. */
+(function(){
+  try {
+    var KEY = 'cs_attribution';
+    if (!window.sessionStorage) return;
+    var prev = null;
+    try { prev = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (prev && (prev.utm_source || prev.referrer)) return; /* first meaningful touch wins */
+    var q = new URLSearchParams(window.location.search);
+    var at = {
+      utm_source: q.get('utm_source') || '',
+      utm_medium: q.get('utm_medium') || '',
+      utm_campaign: q.get('utm_campaign') || '',
+      utm_term: q.get('utm_term') || '',
+      utm_content: q.get('utm_content') || '',
+      referrer: document.referrer || '',
+      landing_page: window.location.pathname || '/'
+    };
+    sessionStorage.setItem(KEY, JSON.stringify(at));
+  } catch (e) {}
+})();
+</script>
+<script>
 (function(){
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbySW5SNHy5_4HfVpb6ul8cKcY0xh38XSiTGusjCv3oRuDrjn78wbYy5qOfZXgnHfzja/exec';
   var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
@@ -205,10 +229,20 @@ if (location.hostname === 'corestonedevelopers.com') {
     err.textContent = '';
     btn.textContent = 'Sending...';
     btn.disabled = true;
+    var at = {};
+    try { at = JSON.parse(sessionStorage.getItem('cs_attribution') || '{}'); } catch (e) {}
+    var q = new URLSearchParams(window.location.search); /* fallback if nothing was stored */
     fetch(ENDPOINT, {
       method: 'POST',
       headers: {'Content-Type': 'text/plain'},
-      body: JSON.stringify({token: TOKEN, name: name, email: email, guide: pending.guide})
+      body: JSON.stringify({token: TOKEN, name: name, email: email, guide: pending.guide,
+        utm_source: at.utm_source || q.get('utm_source') || '',
+        utm_medium: at.utm_medium || q.get('utm_medium') || '',
+        utm_campaign: at.utm_campaign || q.get('utm_campaign') || '',
+        utm_term: at.utm_term || q.get('utm_term') || '',
+        utm_content: at.utm_content || q.get('utm_content') || '',
+        referrer: at.referrer || document.referrer || '',
+        landing_page: at.landing_page || window.location.pathname || '/'})
     }).then(function(r){ return r.json(); }).then(function(d){
       btn.textContent = 'Download now';
       btn.disabled = false;

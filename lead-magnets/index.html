@@ -261,6 +261,7 @@ if (location.hostname === 'corestonedevelopers.com') {
       btn.disabled = false;
       if (d && d.ok) {
         try { localStorage.setItem(KEY, JSON.stringify({name: name, email: email, ts: Date.now()})); } catch(e){}
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead', {lead_type: 'magnet', magnet: pending.guide}); }
         download();
         closeGate();
       } else {

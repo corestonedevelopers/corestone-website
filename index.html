@@ -892,7 +892,7 @@ if (location.hostname === 'corestonedevelopers.com') {
         done.hidden = false;
         form.reset();
         locInput.disabled = false;
-        if (typeof gtag === 'function') { gtag('event', 'generate_lead'); }
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead', {lead_type: 'quote'}); }
       } else {
         err.textContent = 'That did not go through. Check your connection and try again, or call 845-747-0244.';
         err.hidden = false;

@@ -580,6 +580,7 @@ if (location.hostname === 'corestonedevelopers.com') {
           landing_page: at.landing_page || window.location.pathname || '/'})
       }).catch(function(){});
     } catch (e) {}
+    if (typeof gtag === 'function') { gtag('event', 'generate_lead', {lead_type: 'quiz'}); }
 
     renderResult();
     show("result");

@@ -1209,5 +1209,27 @@ document.querySelectorAll('.ss').forEach(function(box){
 })();
 </script>
 
+<script>
+/* Call / WhatsApp tap tracking (Dec 14, 2026) */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a || typeof gtag !== 'function') return;
+  var href = a.getAttribute('href') || '';
+  var name = null;
+  if (href.indexOf('tel:') === 0) name = 'call_click';
+  else if (href.indexOf('wa.me') !== -1) name = 'whatsapp_click';
+  if (!name) return;
+  var params = { page_path: location.pathname, link_url: href };
+  try {
+    var attr = JSON.parse(sessionStorage.getItem('cs_attribution') || 'null');
+    if (attr) {
+      if (attr.utm_source) params.utm_source = attr.utm_source;
+      if (attr.utm_medium) params.utm_medium = attr.utm_medium;
+      if (attr.utm_campaign) params.utm_campaign = attr.utm_campaign;
+    }
+  } catch (err) {}
+  gtag('event', name, params);
+});
+</script>
 </body>
 </html>

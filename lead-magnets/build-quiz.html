@@ -209,6 +209,13 @@ if (location.hostname === 'corestonedevelopers.com') {
 .quiz-nav a{color:#fafafa;text-decoration:none;font-size:14px;font-weight:600}
 .quiz-nav a.quiz-phone{color:#00c4c4}
 @media(max-width:640px){.quiz-nav a:not(.quiz-phone){display:none}.topbar{gap:12px}}
+.quiz-footer{max-width:960px;width:100%;margin:48px auto 0;padding:32px 20px 96px;border-top:1px solid #333}
+.qf-cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+.qf-cols p{color:#bdbdbd;font-size:14px;line-height:1.6;margin:0}
+.qf-cols h4{margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.qf-cols a{display:block;color:#bdbdbd;text-decoration:none;font-size:14px;margin-bottom:9px}
+.qf-legal{margin-top:28px;color:#8a8a8a;font-size:13px}
+@media(max-width:640px){.qf-cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -637,9 +644,7 @@ if (location.hostname === 'corestonedevelopers.com') {
     }
   });
 
-  document.getElementById("ctaBtn").addEventListener("click", function () {
-    document.getElementById("ctaNote").hidden = false;
-  });
+  var ctaBtn = document.getElementById("ctaBtn"); if (ctaBtn) ctaBtn.addEventListener("click", function () { document.getElementById("ctaNote").hidden = false; });
 
   document.getElementById("startOverBtn").addEventListener("click", function () {
     if (window.confirm("Start over? Your answers on this device will be cleared.")) reset();
@@ -705,6 +710,30 @@ if (location.hostname === 'corestonedevelopers.com') {
     <span class="cf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
   </a>
 </div>
+<footer class="quiz-footer">
+  <div class="qf-cols">
+    <div>
+      <img src="images/corestone-logo-teal.svg" alt="Corestone Developers" style="height:26px;width:auto;display:block;margin-bottom:12px;">
+      <p>Luxury custom home builders for Sullivan County and Orange County, NY. Open-book pricing, one team from design to keys.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="../index.html#offers">What We Do</a>
+      <a href="../index.html#included">What's Included</a>
+      <a href="../index.html#process">Process &amp; Pricing</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../index.html#resources">Free Resources</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="tel:+18457470244">845-747-0244</a>
+      <a href="mailto:info@corestonedevelopers.com">info@corestonedevelopers.com</a>
+      <a href="../index.html#contact">43 Sullivan Ave, Liberty, NY 12754</a>
+    </div>
+  </div>
+  <div class="qf-legal"><span>© 2026 Corestone Developers. All rights reserved.</span></div>
+</footer>
 <nav class="cf-bar" aria-label="Quick actions">
   <a class="cf-side" href="/lead-magnets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>Free Tools</a>
   <button class="cf-call" id="cfCall" aria-expanded="false" aria-controls="cfChooser"><span class="cf-ring"><svg viewBox="0 0 24 24" fill="#1a1a1a"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="cf-label">Call</span></button>

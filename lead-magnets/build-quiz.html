@@ -205,12 +205,22 @@ if (location.hostname === 'corestonedevelopers.com') {
   .profile-card p:last-child { margin-bottom: 0; }
   .musthave { font-style: italic; color: #cfcfcf; }
   .fineprint { font-size: 13px; color: #8a8a8a; line-height: 1.5; margin-top: 22px; }
+.quiz-nav{display:flex;gap:18px;align-items:center}
+.quiz-nav a{color:#fafafa;text-decoration:none;font-size:14px;font-weight:600}
+.quiz-nav a.quiz-phone{color:#00c4c4}
+@media(max-width:640px){.quiz-nav a:not(.quiz-phone){display:none}.topbar{gap:12px}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="brand"><img src="images/corestone-logo-teal.svg" alt="Corestone Developers" style="height:26px;width:auto;display:block;"></div>
+  <a class="brand" href="../index.html" aria-label="Corestone Developers home"><img src="images/corestone-logo-teal.svg" alt="Corestone Developers" style="height:26px;width:auto;display:block;"></a>
+  <nav class="quiz-nav">
+    <a href="../projects.html">Projects</a>
+    <a href="../index.html#process">Process</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a class="quiz-phone" href="tel:+18457470244">845-747-0244</a>
+  </nav>
   <button class="startover" id="startOverBtn" type="button">Start over</button>
 </header>
 

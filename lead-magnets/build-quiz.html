@@ -240,9 +240,9 @@ if (location.hostname === 'corestonedevelopers.com') {
 
   <!-- SCREEN: WELCOME -->
   <section class="screen" data-screen="welcome">
-    <p class="eyebrow">Corestone · Sullivan County, NY</p>
-    <h1>What does a custom home cost in Sullivan County?</h1>
-    <p class="sub">6 questions, 60 seconds. See what your budget builds here, based on real 2026 Sullivan County projects. No sales pitch.</p>
+    <p class="eyebrow">Corestone · <span class="county">Sullivan County</span>, NY</p>
+    <h1>What does a custom home cost in <span class="county">Sullivan County</span>?</h1>
+    <p class="sub">6 questions, 60 seconds. See what your budget builds here, based on real 2026 <span class="county">Sullivan County</span> projects. No sales pitch.</p>
     <button class="cta" type="button" data-action="start">Start</button>
     <p class="fineprint">Your answers shape your build profile. A real person reads every response.</p>
     <p class="fineprint"><b style="color:#fff;">579 Shore Drive:</b> built in 8 months, sketch to keys in 16. Owners watched every day from 2 hours away.</p>
@@ -773,6 +773,18 @@ document.addEventListener('click', function (e) {
   } catch (err) {}
   gtag('event', name, params);
 });
+</script>
+<script>
+/* Dynamic county: ?county=Orange or utm_campaign/utm_term containing county name. Default Sullivan. */
+(function(){
+  var counties=['Sullivan','Ulster','Orange','Rockland','Dutchess'];
+  var q=new URLSearchParams(location.search);
+  var hay=((q.get('county')||'')+' '+(q.get('utm_campaign')||'')+' '+(q.get('utm_term')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
+  var found=counties.filter(function(c){return hay.indexOf(c.toLowerCase())!==-1;})[0];
+  if(!found||found==='Sullivan')return;
+  document.querySelectorAll('.county').forEach(function(el){el.textContent=found+' County';});
+  document.title='Custom Home Cost Quiz, '+found+' County | Corestone';
+})();
 </script>
 </body>
 </html>

@@ -38,7 +38,7 @@ if (location.hostname === 'corestonedevelopers.com') {
 <!-- End Meta Pixel Code -->
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>What Can Your Budget Build? | Corestone</title>
+<title>Custom Home Cost Quiz, Sullivan County | Corestone</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -224,10 +224,11 @@ if (location.hostname === 'corestonedevelopers.com') {
   <!-- SCREEN: WELCOME -->
   <section class="screen" data-screen="welcome">
     <p class="eyebrow">Corestone · Sullivan County, NY</p>
-    <h1>What can your budget actually build?</h1>
-    <p class="sub">6 questions, 60 seconds, honest answers. Real 2026 numbers for custom homes from $500K to $3M, no sales pitch.</p>
+    <h1>What does a custom home cost in Sullivan County?</h1>
+    <p class="sub">6 questions, 60 seconds. See what your budget builds here, based on real 2026 Sullivan County projects. No sales pitch.</p>
     <button class="cta" type="button" data-action="start">Start</button>
     <p class="fineprint">Your answers shape your build profile. A real person reads every response.</p>
+    <p class="fineprint"><b style="color:#fff;">579 Shore Drive:</b> built in 8 months, sketch to keys in 16. Owners watched every day from 2 hours away.</p>
   </section>
 
   <!-- SCREEN: Q1 BUDGET -->
@@ -308,6 +309,7 @@ if (location.hostname === 'corestonedevelopers.com') {
     <p class="error" id="q6Error"></p>
     <div class="row">
       <button class="cta" type="button" data-action="toCapture">Continue</button>
+      <button class="backbtn" type="button" data-action="toCapture">Skip</button>
     </div>
     <button class="backbtn" type="button" data-action="back">← Back</button>
   </section>
@@ -338,7 +340,8 @@ if (location.hostname === 'corestonedevelopers.com') {
     </div>
     <p class="sub" id="resultNext"></p>
     <div class="row">
-      <button type="button" class="cta" id="ctaBtn">Talk it through with us</button>
+      <a class="cta" href="tel:+18457470244" style="display:inline-block;text-decoration:none;">Call 845-747-0244</a>
+      <a class="cta" href="https://wa.me/9294201008" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;">WhatsApp us</a>
     </div>
     <p class="sub" id="ctaNote" hidden>Request noted. We will reach out to the email you gave us to set up the conversation.</p>
     <p class="fineprint">Ranges reflect 2026 Sullivan County project costs. Every build is different. The conversation is where the real numbers start.</p>
@@ -588,6 +591,7 @@ if (location.hostname === 'corestonedevelopers.com') {
       }).catch(function(){});
     } catch (e) {}
     if (typeof gtag === 'function') { gtag('event', 'generate_lead', {lead_type: 'quiz'}); }
+    if (typeof fbq === 'function' && /corestonedevelopers\.com$/.test(location.hostname)) { fbq('track', 'Lead', {content_name: 'build_quiz'}); }
 
     renderResult();
     show("result");
@@ -613,7 +617,7 @@ if (location.hostname === 'corestonedevelopers.com') {
     else if (action === "toCapture") {
       var mh = document.getElementById("musthaveInput").value.trim();
       var q6err = document.getElementById("q6Error");
-      if (!mh) { q6err.textContent = "Give us the one thing. Even a few words helps."; return; }
+      /* Q6 optional: skip allowed */
       q6err.textContent = "";
       state.answers.musthave = mh;
       save();

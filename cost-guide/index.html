@@ -90,6 +90,11 @@ footer{padding:34px 0 90px;color:#999;font-size:14px;text-align:center}
 .show-bar{display:flex;align-items:center;gap:14px;background:#1d1d1d;border-top:3px solid #00c4c4;padding:12px 16px;border-radius:0 0 10px 10px}
 .show-bar button{background:#00c4c4;color:#062b2b;border:0;border-radius:6px;width:44px;height:40px;font-size:18px;font-weight:800;cursor:pointer}
 #showLabel{font-weight:700;flex:1}#showCount{color:#aaa;font-size:14px}
+.hs-figure{position:relative;height:68vh;margin:0;overflow:hidden}
+.hs-track{position:absolute;inset:0;height:100%}
+.hs-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.hs-slide.on{opacity:1}
+@media(max-width:820px){.hs-figure{height:52vh}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.form-card{position:static}.proof{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:170px}}
 </style>
 </head>
@@ -131,17 +136,16 @@ footer{padding:34px 0 90px;color:#999;font-size:14px;text-align:center}
 <div class="card"><h3>Timeline, honestly</h3><p>How long sketch to keys actually takes, using 579 Shore Drive as the proof.</p></div>
 </div>
 </section>
-<section>
-<h2 class="sec">579 Shore Drive, month by month</h2>
-<div class="show" id="show">
-<img id="showImg" src="/cost-guide/slides/01-cover.jpg" alt="579 Shore Drive carousel, slide 1" loading="lazy" decoding="async">
-<div class="show-bar">
-<button id="showPrev" aria-label="Previous photo">&larr;</button>
-<span id="showLabel">579 Shore Drive</span>
-<span id="showCount">1 / 10</span>
-<button id="showNext" aria-label="Next photo">&rarr;</button>
+<section style="padding:0;border:0;">
+<figure class="hs-figure">
+<div class="hs-track">
+<img src="/images/ss-579-1.jpg" class="hs-slide on" alt="Finished A-frame at 579 Shore Drive, lake view">
+<img src="/images/ss-579-4.jpg" class="hs-slide" alt="Aerial view of the 579 Shore Drive A-frame at dusk" loading="lazy">
+<img src="/images/ss-579-2.jpg" class="hs-slide" alt="Living room inside the 579 Shore Drive A-frame" loading="lazy">
+<img src="/images/ss-579-3.jpg" class="hs-slide" alt="579 Shore Drive interior" loading="lazy">
+<img src="/images/ss-579-5.jpg" class="hs-slide" alt="579 Shore Drive exterior" loading="lazy">
 </div>
-</div>
+</figure>
 </section>
 <section class="cta">
 <h2 class="sec">Plan your build with real numbers</h2>
@@ -176,29 +180,7 @@ form.innerHTML='<p style="font-weight:700;color:#1a1a1a;">Your guide is download
 })();
 </script>
 <script>
-(function(){
-var slides=[{label:"579 Shore Drive",src:"/cost-guide/slides/01-cover.jpg"},
-{label:"The promise",src:"/cost-guide/slides/02-promise.jpg"},
-{label:"Month 1",src:"/cost-guide/slides/03-month-1.jpg"},
-{label:"Month 2",src:"/cost-guide/slides/04-month-2.jpg"},
-{label:"Month 3",src:"/cost-guide/slides/05-month-3.jpg"},
-{label:"Month 4",src:"/cost-guide/slides/06-month-4.jpg"},
-{label:"Month 5",src:"/cost-guide/slides/07-month-5.jpg"},
-{label:"Month 6",src:"/cost-guide/slides/08-month-6.jpg"},
-{label:"The reveal",src:"/cost-guide/slides/09-reveal.jpg"},
-{label:"Get the guide",src:"/cost-guide/slides/10-cta.jpg"}];
-var i=0,img=document.getElementById('showImg'),label=document.getElementById('showLabel'),count=document.getElementById('showCount'),timer=null;
-function preload(n){var im=new Image();im.src=slides[(n+slides.length)%slides.length].src;}
-function go(n){i=(n+slides.length)%slides.length;img.src=slides[i].src;img.alt=slides[i].label+', built by Corestone';label.textContent=slides[i].label;count.textContent=(i+1)+' / '+slides.length;preload(i+1);preload(i-1);}
-function start(){stop();timer=setInterval(function(){go(i+1);},4500);}
-function stop(){if(timer)clearInterval(timer);}
-document.getElementById('showNext').addEventListener('click',function(){go(i+1);start();});
-document.getElementById('showPrev').addEventListener('click',function(){go(i-1);start();});
-var show=document.getElementById('show');
-show.addEventListener('mouseenter',stop);show.addEventListener('mouseleave',start);
-show.addEventListener('touchstart',stop,{passive:true});
-preload(1);start();
-})();
+(function(){var slides=document.querySelectorAll('.hs-slide'),i=0;if(!slides.length)return;setInterval(function(){slides[i].classList.remove('on');i=(i+1)%slides.length;slides[i].classList.add('on');},2000);})();
 </script>
 </body>
 </html>

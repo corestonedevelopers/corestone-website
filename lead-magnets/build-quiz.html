@@ -229,6 +229,14 @@ if (location.hostname === 'corestonedevelopers.com') {
 .qp-rev p{color:#e8e8e8;font-size:14.5px;line-height:1.6;margin:0 0 10px}
 .qp-who{color:#9a9a9a;font-size:13px}
 @media(max-width:640px){.qp-grid{grid-template-columns:1fr 1fr}.qp-reviews{grid-template-columns:1fr}}
+.qp-show{margin-bottom:8px}
+.qp-stage{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#111}
+.qp-stage img{width:100%;height:100%;object-fit:cover;display:block;opacity:1;transition:opacity .8s ease}
+.qp-stage figcaption{position:absolute;left:16px;bottom:14px;background:rgba(0,0,0,.72);color:#fff;font-weight:700;font-size:15px;padding:8px 14px;border-radius:4px}
+.qp-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.65);color:#fff;font-size:28px;cursor:pointer;line-height:1}
+.qp-prev{left:12px}.qp-next{right:12px}
+.qp-count{position:absolute;right:16px;bottom:14px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:4px}
+@media(max-width:640px){.qp-stage{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -726,13 +734,14 @@ if (location.hostname === 'corestonedevelopers.com') {
 </div>
 <section class="quiz-proof">
   <h2>Recent Corestone builds</h2>
-  <div class="qp-grid">
-    <figure><img src="../images/ss-579-1.jpg" alt="579 Shore Drive A-frame" loading="lazy"><figcaption>579 Shore Drive</figcaption></figure>
-    <figure><img src="../images/ss-736-1.jpg" alt="736 Harris Road home" loading="lazy"><figcaption>736 Harris Road</figcaption></figure>
-    <figure><img src="../images/ss-1268-1.jpg" alt="1268 Old Route 17 home" loading="lazy"><figcaption>1268 Old Route 17</figcaption></figure>
-    <figure><img src="../images/ss-aframe-1.jpg" alt="Modern A-Frame Escape" loading="lazy"><figcaption>Modern A-Frame Escape</figcaption></figure>
-    <figure><img src="../images/ss-heaven-1.jpg" alt="Modern Heaven home" loading="lazy"><figcaption>Modern Heaven</figcaption></figure>
-    <figure><img src="../images/ss-contemporary-1.jpg" alt="Modern Perfection home" loading="lazy"><figcaption>Modern Perfection</figcaption></figure>
+  <div class="qp-show">
+    <figure class="qp-stage">
+      <img id="qpImg" src="../images/ss-579-1.jpg" alt="579 Shore Drive A-frame">
+      <figcaption id="qpCap">579 Shore Drive</figcaption>
+      <button class="qp-arrow qp-prev" type="button" aria-label="Previous project">&#8249;</button>
+      <button class="qp-arrow qp-next" type="button" aria-label="Next project">&#8250;</button>
+      <span class="qp-count" id="qpCount">1 / 6</span>
+    </figure>
   </div>
   <h2>32+ five-star reviews</h2>
   <div class="qp-reviews">
@@ -815,6 +824,28 @@ document.addEventListener('click', function (e) {
   if(!found||found==='Sullivan')return;
   document.querySelectorAll('.county').forEach(function(el){el.textContent=found+' County';});
   document.title='Custom Home Cost Quiz, '+found+' County | Corestone';
+})();
+</script>
+<script>
+(function(){
+  var slides=[
+    ['../images/ss-579-1.jpg','579 Shore Drive','579 Shore Drive A-frame'],
+    ['../images/ss-736-1.jpg','736 Harris Road','736 Harris Road home'],
+    ['../images/ss-1268-1.jpg','1268 Old Route 17','1268 Old Route 17 home'],
+    ['../images/ss-aframe-1.jpg','Modern A-Frame Escape','Modern A-Frame Escape'],
+    ['../images/ss-heaven-1.jpg','Modern Heaven','Modern Heaven home'],
+    ['../images/ss-contemporary-1.jpg','Modern Perfection','Modern Perfection home']
+  ];
+  var i=0,timer=null,img=document.getElementById('qpImg'),cap=document.getElementById('qpCap'),count=document.getElementById('qpCount');
+  if(!img)return;
+  function show(n){i=(n+slides.length)%slides.length;img.style.opacity=0;setTimeout(function(){img.src=slides[i][0];img.alt=slides[i][2];cap.textContent=slides[i][1];count.textContent=(i+1)+' / '+slides.length;img.style.opacity=1;var nx=new Image();nx.src=slides[(i+1)%slides.length][0];},250);}
+  function start(){timer=setInterval(function(){show(i+1);},3500);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  document.querySelector('.qp-prev').addEventListener('click',function(){stop();show(i-1);});
+  document.querySelector('.qp-next').addEventListener('click',function(){stop();show(i+1);});
+  var stage=document.querySelector('.qp-stage');
+  stage.addEventListener('mouseenter',stop);stage.addEventListener('touchstart',stop,{passive:true});
+  start();
 })();
 </script>
 </body>

@@ -18,6 +18,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CRSFFRXWJ0');
   gtag('config', 'G-10Y59ECPDC');
+  gtag('config', 'AW-16668927674');
 </script>
 <!-- Meta Pixel Code -->
 <script>
@@ -607,7 +608,8 @@ if (location.hostname === 'corestonedevelopers.com') {
           landing_page: at.landing_page || window.location.pathname || '/'})
       }).catch(function(){});
     } catch (e) {}
-    if (typeof gtag === 'function') { gtag('event', 'generate_lead', {lead_type: 'quiz'}); }
+    if (typeof gtag === 'function') { gtag('event', 'generate_lead', {lead_type: 'quiz'});
+    if (typeof gtag === 'function') { gtag('event', 'conversion', {send_to: 'AW-16668927674/jAqGCKmzrs0dELrNrow-'}); } }
     if (typeof fbq === 'function' && /corestonedevelopers\.com$/.test(location.hostname)) { fbq('track', 'Lead', {content_name: 'build_quiz'}); }
 
     renderResult();

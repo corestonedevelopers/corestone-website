@@ -17,6 +17,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CRSFFRXWJ0');
   gtag('config', 'G-10Y59ECPDC');
+  gtag('config', 'AW-16668927674');
 </script>
 <!-- Meta Pixel Code -->
 <script>
@@ -168,7 +169,7 @@ var q=new URLSearchParams(window.location.search);
 fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TOKEN,name:name,email:email,guide:GUIDE,utm_source:at.utm_source||q.get('utm_source')||'',utm_medium:at.utm_medium||q.get('utm_medium')||'',utm_campaign:at.utm_campaign||q.get('utm_campaign')||'',utm_term:at.utm_term||q.get('utm_term')||'',utm_content:at.utm_content||q.get('utm_content')||'',referrer:at.referrer||document.referrer||'',landing_page:at.landing_page||window.location.pathname||'/'})})
 .then(function(r){return r.json();}).then(function(d){btn.textContent='Send my free guide';btn.disabled=false;
 if(d&&d.ok){try{localStorage.setItem('corestone_lead_v1',JSON.stringify({name:name,email:email,ts:Date.now()}));}catch(e){}
-if(typeof gtag==='function'){gtag('event','generate_lead',{lead_type:'magnet',magnet:GUIDE});}
+if(typeof gtag==='function'){gtag('event','generate_lead',{lead_type:'magnet',magnet:GUIDE});gtag('event','conversion',{send_to:'AW-16668927674/jAqGCKmzrs0dELrNrow-'});}
 if(window.fbq&&location.hostname==='corestonedevelopers.com'){fbq('track','Lead');}
 var a=document.createElement('a');a.href='/lead-magnets/cost-guide.pdf';a.download='';document.body.appendChild(a);a.click();a.remove();
 form.innerHTML='<p style="font-weight:700;color:#1a1a1a;">Your guide is downloading. Check your email for your copy.</p>';

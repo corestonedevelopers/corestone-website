@@ -217,6 +217,18 @@ if (location.hostname === 'corestonedevelopers.com') {
 .qf-cols a{display:block;color:#bdbdbd;text-decoration:none;font-size:14px;margin-bottom:9px}
 .qf-legal{margin-top:28px;color:#8a8a8a;font-size:13px}
 @media(max-width:640px){.qf-cols{grid-template-columns:1fr}}
+.quiz-proof{max-width:960px;width:100%;margin:48px auto 0;padding:0 20px}
+.quiz-proof h2{font-family:'Cinzel',serif;color:#fff;font-size:26px;margin:28px 0 16px}
+.qp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qp-grid figure{margin:0}
+.qp-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px}
+.qp-grid figcaption{color:#bdbdbd;font-size:13px;margin-top:7px}
+.qp-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qp-rev{background:#222;border:1px solid #333;border-radius:8px;padding:18px}
+.qp-stars{color:#00c4c4;letter-spacing:3px;margin:0 0 10px}
+.qp-rev p{color:#e8e8e8;font-size:14.5px;line-height:1.6;margin:0 0 10px}
+.qp-who{color:#9a9a9a;font-size:13px}
+@media(max-width:640px){.qp-grid{grid-template-columns:1fr 1fr}.qp-reviews{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -712,6 +724,23 @@ if (location.hostname === 'corestonedevelopers.com') {
     <span class="cf-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
   </a>
 </div>
+<section class="quiz-proof">
+  <h2>Recent Corestone builds</h2>
+  <div class="qp-grid">
+    <figure><img src="../images/ss-579-1.jpg" alt="579 Shore Drive A-frame" loading="lazy"><figcaption>579 Shore Drive</figcaption></figure>
+    <figure><img src="../images/ss-736-1.jpg" alt="736 Harris Road home" loading="lazy"><figcaption>736 Harris Road</figcaption></figure>
+    <figure><img src="../images/ss-1268-1.jpg" alt="1268 Old Route 17 home" loading="lazy"><figcaption>1268 Old Route 17</figcaption></figure>
+    <figure><img src="../images/ss-aframe-1.jpg" alt="Modern A-Frame Escape" loading="lazy"><figcaption>Modern A-Frame Escape</figcaption></figure>
+    <figure><img src="../images/ss-heaven-1.jpg" alt="Modern Heaven home" loading="lazy"><figcaption>Modern Heaven</figcaption></figure>
+    <figure><img src="../images/ss-contemporary-1.jpg" alt="Modern Perfection home" loading="lazy"><figcaption>Modern Perfection</figcaption></figure>
+  </div>
+  <h2>32+ five-star reviews</h2>
+  <div class="qp-reviews">
+    <div class="qp-rev"><p class="qp-stars">★★★★★</p><p>"Corestone Developers built my dream home in upstate NY, and I could not be happier."</p><p class="qp-who">Mitra Reyhani Ghadim, homeowner</p></div>
+    <div class="qp-rev"><p class="qp-stars">★★★★★</p><p>"This is a wonderful incredible company. 5 stars is not enough!!"</p><p class="qp-who">Sara D, homeowner</p></div>
+    <div class="qp-rev"><p class="qp-stars">★★★★★</p><p>"It was a wonderful experience working with Corestone Developers. They were reachable whenever needed and their work is impeccable!"</p><p class="qp-who">Reizy Marton</p></div>
+  </div>
+</section>
 <footer class="quiz-footer">
   <div class="qf-cols">
     <div>
